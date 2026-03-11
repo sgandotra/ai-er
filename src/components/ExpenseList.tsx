@@ -28,10 +28,13 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-      <div className="px-6 py-4 border-b border-gray-200">
+      <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">
           Expenses ({expenses.length})
         </h2>
+        <span className="text-sm text-gray-500">
+          Total: {formatCurrency(expenses.reduce((s, e) => s + e.amount, 0))}
+        </span>
       </div>
       <ul className="divide-y divide-gray-100">
         {expenses.map((expense) => (
