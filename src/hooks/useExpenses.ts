@@ -31,9 +31,15 @@ export function useExpenses() {
     setExpenses((prev) => [newExpense, ...prev]);
   };
 
+  const updateExpense = (id: string, updates: Omit<Expense, "id">) => {
+    setExpenses((prev) =>
+      prev.map((e) => (e.id === id ? { ...updates, id } : e))
+    );
+  };
+
   const deleteExpense = (id: string) => {
     setExpenses((prev) => prev.filter((e) => e.id !== id));
   };
 
-  return { expenses, isLoaded, addExpense, deleteExpense };
+  return { expenses, isLoaded, addExpense, updateExpense, deleteExpense };
 }

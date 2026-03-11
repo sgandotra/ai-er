@@ -15,13 +15,20 @@ const CATEGORY_COLORS: Record<string, string> = {
 interface ExpenseListProps {
   expenses: Expense[];
   onDelete: (id: string) => void;
+  onEdit?: (expense: Expense) => void;
 }
 
-export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
+export default function ExpenseList({
+  expenses,
+  onDelete,
+  onEdit,
+}: ExpenseListProps) {
   if (expenses.length === 0) {
     return (
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
-        <p className="text-gray-500">No expenses yet. Add your first expense above!</p>
+        <p className="text-gray-500">
+          No expenses yet. Add your first expense above!
+        </p>
       </div>
     );
   }
@@ -59,10 +66,18 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
                 {formatDate(expense.date)}
               </p>
             </div>
-            <div className="flex items-center gap-4 ml-4">
+            <div className="flex items-center gap-3 ml-4">
               <span className="font-semibold text-gray-900">
                 {formatCurrency(expense.amount)}
               </span>
+              {onEdit && (
+                <button
+                  onClick={() => onEdit(expense)}
+                  className="text-blue-400 hover:text-blue-600 transition-colors text-sm"
+                >
+                  Edit
+                </button>
+              )}
               <button
                 onClick={() => onDelete(expense.id)}
                 className="text-red-400 hover:text-red-600 transition-colors text-sm"
